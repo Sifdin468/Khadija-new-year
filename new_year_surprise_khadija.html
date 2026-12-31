@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100d18">
+<title>A Little New Year Surprise for Khadija</title>
+<style>
+:root{--bg:#100d18;--pink:#ff8eb7;--gold:#e8c98a;--cream:#fff5f7}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% 0%,#382039 0%,#1b1424 42%,#0d0b13 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.4;background-image:radial-gradient(#fff 1px,transparent 1px),radial-gradient(#ffd6e5 1px,transparent 1px);background-size:83px 83px,127px 127px;background-position:0 0,35px 48px;animation:twinkle 5s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.12}}
+.wrap{min-height:100vh;display:grid;place-items:center;padding:28px 16px;position:relative}
+.panel{width:min(100%,620px);text-align:center;padding:clamp(25px,6vw,54px) clamp(20px,6vw,58px);border:1px solid #e8c98a55;border-radius:28px;background:linear-gradient(145deg,#ffffff0d,#ffffff04);box-shadow:0 25px 90px #0008,inset 0 1px #ffffff18;backdrop-filter:blur(8px);position:relative;z-index:1}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(35px,8vw,61px);line-height:1.05;font-weight:normal;margin:18px 0 12px}
+.name{color:var(--pink);font-style:italic}
+.sub{font-size:17px;line-height:1.65;color:#e8dce6;max-width:430px;margin:0 auto 26px}
+.gift{border:0;background:none;color:inherit;cursor:pointer;margin:10px auto 14px;display:block}
+.giftbox{width:112px;height:90px;margin:0 auto;position:relative;filter:drop-shadow(0 10px 18px #ff8eb744);transition:transform .35s}
+.gift:hover .giftbox{transform:translateY(-7px) rotate(-3deg)}
+.box{position:absolute;bottom:0;left:8px;width:96px;height:63px;border-radius:5px 5px 12px 12px;background:linear-gradient(135deg,#d84e83,#8e285d)}
+.lid{position:absolute;top:15px;left:2px;width:108px;height:19px;border-radius:5px;background:linear-gradient(135deg,#ffb2cb,#d84e83);transform:rotate(-2deg)}
+.ribbon{position:absolute;top:15px;left:47px;width:18px;height:63px;background:#f7d78f;opacity:.95}
+.bow{position:absolute;top:0;left:42px;width:30px;height:22px;border:7px solid #f7d78f;border-radius:50% 50% 10% 50%;transform:rotate(25deg)}
+.hint{font:12px Arial,sans-serif;letter-spacing:.12em;color:#d9c4d3;text-transform:uppercase}
+.hidden{display:none}
+.message{animation:rise .8s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.message h2{font-size:clamp(28px,6vw,42px);font-weight:normal;color:var(--pink);margin:8px 0 18px}
+.letter{font-size:18px;line-height:1.85;color:#f7eaf0}
+.signature{color:var(--gold);font-style:italic;font-size:20px;margin-top:22px}
+.count{margin:26px auto 0;padding-top:20px;border-top:1px solid #e8c98a33}
+.count-label{font:10px Arial,sans-serif;letter-spacing:.25em;color:var(--gold);text-transform:uppercase}
+#clock{font:clamp(22px,5vw,31px) Arial,sans-serif;letter-spacing:.08em;margin-top:10px;color:#fff}
+.footer{font:11px Arial,sans-serif;letter-spacing:.12em;color:#bdaab9;margin-top:27px}
+.heart{position:fixed;bottom:-30px;color:#ff8eb7aa;animation:float 8s linear infinite;pointer-events:none;z-index:0}
+@keyframes float{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:6px}
+.small{font:12px Arial,sans-serif;color:#cdbcc9;margin-top:15px}
+</style>
+</head>
+<body>
+<main class="wrap">
+<section class="panel">
+  <div class="eyebrow">A little moment, just for you</div>
+  <h1>For <span class="name">Khadija</span></h1>
+  <p class="sub">Before the year turns a new page, I wanted to leave you a little surprise.</p>
+  <button class="gift" id="openGift" aria-label="Open your New Year surprise">
+    <div class="giftbox"><div class="bow"></div><div class="lid"></div><div class="box"></div><div class="ribbon"></div></div>
+  </button>
+  <div class="hint" id="hint">Tap the gift to open</div>
+  <div class="message hidden" id="message">
+    <h2>Happy New Year 2027, Khadija ❤️</h2>
+    <p class="letter">
+      As this new year begins, I hope it brings you endless reasons to smile,
+      beautiful moments to remember, and dreams that slowly become real.<br><br>
+      May your days be soft, your heart be happy, and your path be filled with light.
+      And if I could make one wish for this year, it would be to see you smile a little more.
+    </p>
+    <div class="signature">With warmest wishes, always ✨</div>
+    <div class="count">
+      <div class="count-label">A new chapter begins in</div>
+      <div id="clock">Loading…</div>
+    </div>
+  </div>
+  <div class="footer">A NEW YEAR · A NEW CHAPTER · A LITTLE MAGIC</div>
+  <div class="small">Made especially for you ✨</div>
+</section>
+</main>
+<script>
+const btn=document.getElementById('openGift'),msg=document.getElementById('message'),hint=document.getElementById('hint');
+btn.addEventListener('click',()=>{msg.classList.remove('hidden');hint.classList.add('hidden');btn.classList.add('hidden');});
+function updateClock(){
+ const target=new Date('2027-01-01T00:00:00');
+ const diff=target-new Date();
+ const el=document.getElementById('clock');
+ if(diff<=0){el.textContent='2027 is here ✨';return;}
+ const d=Math.floor(diff/86400000),h=Math.floor(diff/3600000)%24,m=Math.floor(diff/60000)%60,s=Math.floor(diff/1000)%60;
+ el.textContent=`${d}d  ${String(h).padStart(2,'0')}h  ${String(m).padStart(2,'0')}m  ${String(s).padStart(2,'0')}s`;
+}
+updateClock();setInterval(updateClock,1000);
+function heart(){const e=document.createElement('span');e.className='heart';e.textContent=Math.random()>.5?'♡':'✧';e.style.left=Math.random()*100+'vw';e.style.fontSize=(14+Math.random()*20)+'px';e.style.animationDuration=(6+Math.random()*6)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),12500)}
+setInterval(heart,900);
+</script>
+</body>
+</html>
